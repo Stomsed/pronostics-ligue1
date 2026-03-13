@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronostics Ligue 1</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8}
+header{background:#0b5ed7;color:white;padding:20px;text-align:center}
+nav{background:#111;display:flex;justify-content:center;gap:20px;padding:10px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;border-radius:10px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:center}
+th{background:#f1f1f1}
+footer{text-align:center;padding:20px;background:#111;color:white;margin-top:40px}
+input{width:50px;padding:5px;text-align:center}
+button{background:#0b5ed7;color:white;border:none;padding:10px 15px;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ Pronostics Ligue 1</h1>
+<p>Saison 2025 - 2026</p>
+</header>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#pronostics">Pronostics</a>
+<a href="#classement">Classement</a>
+<a href="#reglement">Règlement</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+<h2>Bienvenue</h2>
+<p>Entrez les résultats réels des matchs pour calculer automatiquement les points.</p>
+</div>
+
+<div class="card" id="pronostics">
+<h2>Résultats réels</h2>
+<table>
+<tr>
+<th>Match</th>
+<th>Score domicile</th>
+<th>Score extérieur</th>
+</tr>
+<tr>
+<td>PSG vs Lyon</td>
+<td><input id="m1h" type="number"></td>
+<td><input id="m1a" type="number"></td>
+</tr>
+<tr>
+<td>Marseille vs Lille</td>
+<td><input id="m2h" type="number"></td>
+<td><input id="m2a" type="number"></td>
+</tr>
+</table>
+<br>
+<button onclick="calculer()">Calculer le classement</button>
+</div>
+
+<div class="card" id="classement">
+<h2>Classement automatique</h2>
+<table id="tableClassement">
+<tr>
+<th>Position</th>
+<th>Joueur</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Jean</td>
+<td id="p1">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Marc</td>
+<td id="p2">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Paul</td>
+<td id="p3">0</td>
+</tr>
+</table>
+</div>
+
+<div class="card" id="reglement">
+<h2>Règlement</h2>
+<ul>
+<li>Score exact : 3 points</li>
+<li>Bon résultat (victoire/nul) : 1 point</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>Site de pronostics Ligue 1</p>
+</footer>
+
+<script>
+function calculer(){
+let m1h=document.getElementById('m1h').value
+let m1a=document.getElementById('m1a').value
+let m2h=document.getElementById('m2h').value
+let m2a=document.getElementById('m2a').value
+
+let p1=0
+let p2=0
+let p3=0
+
+// exemple pronostics joueurs
+let jean=[[2,1],[1,1]]
+let marc=[[1,1],[2,1]]
+let paul=[[3,1],[0,0]]
+
+let matchs=[[m1h,m1a],[m2h,m2a]]
+
+function points(prono,match){
+let pts=0
+for(let i=0;i<match.length;i++){
+let ph=prono[i][0]
+let pa=prono[i][1]
+let rh=match[i][0]
+let ra=match[i][1]
+
+if(ph==rh && pa==ra) pts+=3
+else if((ph>pa && rh>ra)||(ph<pa && rh<ra)||(ph==pa && rh==ra)) pts+=1
+}
+return pts
+}
+
+p1=points(jean,matchs)
+p2=points(marc,matchs)
+p3=points(paul,matchs)
+
+document.getElementById('p1').innerText=p1
+
+document.getElementById('p2').innerText=p2
+
+document.getElementById('p3').innerText=p3
+}
+</script>
+
+</body>
+</html>
